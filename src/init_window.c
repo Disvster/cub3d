@@ -6,7 +6,7 @@
 /*   By: mafarsha <mafarsha@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/01 16:50:25 by manmaria          #+#    #+#             */
-/*   Updated: 2026/10/08 19:40:00 by mafarsha         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:46:53 by manmaria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,6 +40,27 @@ int	key_press(int keycode, t_game *game)
 {
 	if (keycode == KEY_ESC)
 		clean_exit(game);
+	if (keycode == KEY_W)
+		game->keys.w = true;
+	if (keycode == KEY_A)
+		game->keys.a = true;
+	if (keycode == KEY_S)
+		game->keys.s = true;
+	if (keycode == KEY_D)
+		game->keys.d = true;
+	return (0);
+}
+
+int	key_release(int keycode, t_game *game)
+{
+	if (keycode == KEY_W)
+		game->keys.w = false;
+	if (keycode == KEY_A)
+		game->keys.a = false;
+	if (keycode == KEY_S)
+		game->keys.s = false;
+	if (keycode == KEY_D)
+		game->keys.d = false;
 	return (0);
 }
 
@@ -80,6 +101,8 @@ int	main(int ac, char **av)
 	cast_rays(&game);
 	mlx_hook(game.win, ON_DESTROY, 0, clean_exit, &game);
 	mlx_hook(game.win, ON_KEYDOWN, 1L << 0, key_press, &game);
+	mlx_hook(game.win, 3, 1L << 1, key_release, &game);
+	mlx_loop_hook(game.mlx, new_render, &game);
 	mlx_loop(game.mlx);
 	return (0);
 }

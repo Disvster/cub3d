@@ -6,7 +6,7 @@
 /*   By: mafarsha <mafarsha@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/08 19:11:43 by mafarsha          #+#    #+#             */
-/*   Updated: 2026/10/08 19:26:52 by mafarsha         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:40:04 by manmaria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,12 +18,14 @@
 # include <fcntl.h>
 # include <stdio.h>
 # include <math.h>
+# include <stdbool.h>
 # include <X11/keysym.h>
 # include <X11/X.h>
+# include <X11/keysym.h>
 
 # include "../libft/incs/libft.h"
 # include "../minilibx-linux/mlx.h"
-# include "engine.h"
+// # include "engine.h"
 
 /* Window settings */
 # define WIN_WIDTH	1280
@@ -45,6 +47,8 @@
 # define TEX_SO		1
 # define TEX_WE		2
 # define TEX_EA		3
+
+# define BG_COLOR	0x000000	//	black
 
 /* Image buffer for MLX */
 typedef struct s_img
@@ -83,6 +87,14 @@ typedef struct s_map
 	int		height;				/* Number of map rows */
 }	t_map;
 
+typedef struct s_hook
+{
+	bool	w;
+	bool	a;
+	bool	s;
+	bool	d;
+}				t_hook;
+
 /* Main Game struct */
 typedef struct s_game
 {
@@ -92,6 +104,7 @@ typedef struct s_game
 	t_img		tex[4];
 	t_map		map;
 	t_player	player;
+	t_hook		keys;
 }	t_game;
 
 /* Function prototypes */

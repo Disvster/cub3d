@@ -6,14 +6,14 @@
 /*   By: manmaria <manmaria@student.42porto.com>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/16 19:53:04 by manmaria          #+#    #+#             */
-/*   Updated: 2026/11/16 20:18:21 by manmaria         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:47:02 by manmaria         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef ENGINE_H 
 # define ENGINE_H 
 
-# include "stdbool.h"
+# include "cub3d.h"
 
 typedef struct s_ray
 {
@@ -36,5 +36,6 @@ typedef struct s_ray
 	int		draw_end;			/* Screen Y where wall slice ends */
 }				t_ray;
 
+int	new_render(t_game *data);
 
 #endif
