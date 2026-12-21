@@ -1,17 +1,6 @@
-# **************************************************************************** #
-#                                                                              #
-#                                                         :::      ::::::::    #
-#    Makefile                                           :+:      :+:    :+:    #
-#                                                     +:+ +:+         +:+      #
-#    By: mafarsha <mafarsha@student.42porto.com>    +#+  +:+       +#+         #
-#                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/10/08 19:30:00 by mafarsha          #+#    #+#              #
-#    Updated: 2026/10/08 20:20:38 by mafarsha         ###   ########.fr        #
-#                                                                              #
-# **************************************************************************** #
-
 NAME        := cub3d
-CC          := cc
+# CC          := cc   FIX: cc is giving compilation error, check why
+CC          := clang
 CFLAGS      := -Wall -Wextra -Werror -Iincs -Ilibft/incs -Iminilibx-linux
 
 LIBFT_DIR   := libft
